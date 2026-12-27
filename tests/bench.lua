@@ -68,7 +68,8 @@ function benchmark(tests, seconds, rep)
     end
 
     local test_results = {}
-    for name, func in pairs(tests) do
+    for key, value in pairs(tests) do
+        local name, func = key, value
         -- k(number), v(string)
         -- k(string), v(function)
         -- k(number), v(function)

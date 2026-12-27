@@ -194,8 +194,11 @@ local function run_test(testname, func, input, should_work, output)
         print(("[%s] %s"):format(name, serialise_value(value, false)))
     end
 
-    local result = { pcall(func, unpack(input)) }
-    local success = table.remove(result, 1)
+    -- Results may contain nils, so don't rely on the length of the table
+    local function split_status(status, ...)
+        return status, { ... }
+    end
+    local success, result = split_status(pcall(func, unpack(input)))
 
     local correct = false
     if success == should_work and compare_values(result, output) then
